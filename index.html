@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ The Superpower Shop - Abilities with Hilarious Side Effects</title>
+    <meta name="description" content="Buy amazing superpowers with unexpected and hilarious side effects! Flight, invisibility, mind reading and more - all with a twist!">
+    <meta property="og:title" content="The Superpower Shop">
+    <meta property="og:description" content="Superpowers with hilarious side effects - because every hero needs a good laugh!">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="atom-spinner">
+                <div class="nucleus"></div>
+                <div class="electron"></div>
+                <div class="electron electron-2"></div>
+                <div class="electron electron-3"></div>
+            </div>
+            <h2>Charging Superpowers...</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <h1>⚡ THE SUPERPOWER SHOP ⚡</h1>
+                        <span class="tagline">Powers with a Twist</span>
+                    </div>
+                    
+                    <nav class="main-nav">
+                        <button class="nav-btn active" data-section="home">Home</button>
+                        <button class="nav-btn" data-section="products">Products</button>
+                        <button class="nav-btn" data-section="bundles">Bundles</button>
+                        <button class="nav-btn" data-section="reviews">Reviews</button>
+                    </nav>
+
+                    <div class="header-actions">
+                        <button id="adminToggle" class="admin-toggle" title="Toggle Admin Mode">
+                            <span class="admin-icon">🔧</span>
+                            <span class="admin-text">Admin</span>
+                        </button>
+                        <button id="cartToggle" class="cart-toggle">
+                            <span class="cart-icon">🛒</span>
+                            <span id="cartCount" class="cart-count">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Customer View -->
+            <div id="customerView" class="customer-view">
+                <!-- Hero Section -->
+                <section id="homeSection" class="hero-section">
+                    <div class="container">
+                        <div class="hero-content">
+                            <h2 class="hero-title">Welcome to the Underground Market of Powers</h2>
+                            <p class="hero-subtitle">Where every superpower comes with an unexpected twist! Browse our collection of abilities that will change your life... in ways you never imagined.</p>
+                            <div class="hero-features">
+                                <div class="feature">
+                                    <span class="feature-icon">⚡</span>
+                                    <span>Instant Powers</span>
+                                </div>
+                                <div class="feature">
+                                    <span class="feature-icon">🎭</span>
+                                    <span>Hilarious Side Effects</span>
+                                </div>
+                                <div class="feature">
+                                    <span class="feature-icon">🎁</span>
+                                    <span>Bundle Deals</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Products Section -->
+                <section id="productsSection" class="products-section">
+                    <div class="container">
+                        <h2 class="section-title">Available Superpowers</h2>
+                        <div class="product-filters">
+                            <button class="filter-btn active" data-category="all">All Powers</button>
+                            <button class="filter-btn" data-category="movement">Movement</button>
+                            <button class="filter-btn" data-category="psychic">Psychic</button>
+                            <button class="filter-btn" data-category="physical">Physical</button>
+                            <button class="filter-btn" data-category="stealth">Stealth</button>
+                        </div>
+                        <div id="productGrid" class="product-grid">
+                            <!-- Products will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bundles Section -->
+                <section id="bundlesSection" class="bundles-section hidden">
+                    <div class="container">
+                        <h2 class="section-title">Special Bundle Offers</h2>
+                        <p class="section-subtitle">Buy 2 Powers, Get 1 Silly One FREE!</p>
+                        <div id="bundleGrid" class="bundle-grid">
+                            <!-- Bundles will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Reviews Section -->
+                <section id="reviewsSection" class="reviews-section hidden">
+                    <div class="container">
+                        <h2 class="section-title">Customer Reviews</h2>
+                        <p class="section-subtitle">See what our powered customers have to say!</p>
+                        <div id="reviewGrid" class="review-grid">
+                            <!-- Reviews will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Admin View -->
+            <div id="adminView" class="admin-view hidden">
+                <div class="container">
+                    <div class="admin-header">
+                        <h2>⚡ Admin Control Panel ⚡</h2>
+                        <p>Manage your superpower inventory</p>
+                    </div>
+
+                    <!-- Admin Stats -->
+                    <div class="admin-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="totalProducts">10</span>
+                                <span class="stat-label">Total Products</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="totalRevenue">$14,291</span>
+                                <span class="stat-label">Total Revenue</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="totalCustomers">247</span>
+                                <span class="stat-label">Happy Customers</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add Product Form -->
+                    <div class="admin-section">
+                        <h3>Add New Superpower</h3>
+                        <form id="addProductForm" class="product-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Product Name</label>
+                                    <input type="text" class="form-control" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Price ($)</label>
+                                    <input type="number" class="form-control" name="price" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-control" name="description" rows="3" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Side Effect</label>
+                                    <input type="text" class="form-control" name="sideEffect" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Icon/Emoji</label>
+                                    <input type="text" class="form-control" name="icon" maxlength="2" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Category</label>
+                                <select class="form-control" name="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="movement">Movement</option>
+                                    <option value="psychic">Psychic</option>
+                                    <option value="physical">Physical</option>
+                                    <option value="stealth">Stealth</option>
+                                    <option value="energy">Energy</option>
+                                    <option value="temporal">Temporal</option>
+                                    <option value="transformation">Transformation</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn--primary">Add Superpower</button>
+                        </form>
+                    </div>
+
+                    <!-- Product Management Table -->
+                    <div class="admin-section">
+                        <h3>Manage Products</h3>
+                        <div class="table-container">
+                            <table id="productTable" class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Icon</th>
+                                        <th>Name</th>
+                                        <th>Price</th>
+                                        <th>Category</th>
+                                        <th>Side Effect</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productTableBody">
+                                    <!-- Products will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Shopping Cart Sidebar -->
+        <div id="cartSidebar" class="cart-sidebar">
+            <div class="cart-header">
+                <h3>Your Superpowers</h3>
+                <button id="closeCart" class="close-cart">×</button>
+            </div>
+            <div class="cart-content">
+                <div id="cartItems" class="cart-items">
+                    <!-- Cart items will be populated by JavaScript -->
+                </div>
+                <div id="emptyCart" class="empty-cart">
+                    <div class="empty-icon">🛒</div>
+                    <p>Your cart is empty</p>
+                    <p class="empty-subtitle">Add some superpowers to get started!</p>
+                </div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total: $<span id="cartTotal">0</span></span>
+                </div>
+                <button id="revealEffects" class="btn btn--secondary reveal-btn hidden">
+                    🎭 Reveal Side Effects
+                </button>
+                <button id="checkoutBtn" class="btn btn--primary checkout-btn hidden">
+                    ⚡ Checkout
+                </button>
+            </div>
+        </div>
+
+        <!-- Cart Overlay -->
+        <div id="cartOverlay" class="cart-overlay"></div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>⚡ The Superpower Shop</h4>
+                        <p>Your premier destination for powers with personality!</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#" target="_blank">Terms of Service</a></li>
+                            <li><a href="#" target="_blank">Privacy Policy</a></li>
+                            <li><a href="#" target="_blank">Refund Policy</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#" target="_blank">Contact Us</a></li>
+                            <li><a href="#" target="_blank">FAQ</a></li>
+                            <li><a href="#" target="_blank">Power Troubleshooting</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-disclaimer">
+                    <p>⚠️ Side effects not guaranteed. Use superpowers responsibly. The Superpower Shop is not liable for any embarrassing situations, property damage, or existential crises caused by our products.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div id="sideEffectModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>🎭 Side Effect Revealed!</h3>
+            <div class="effect-animation">
+                <div class="glitch-text" id="sideEffectText"></div>
+            </div>
+            <button class="btn btn--primary close-modal">Got it!</button>
+        </div>
+    </div>
+
+    <div id="successModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>⚡ Purchase Successful!</h3>
+            <p>Your superpowers are being delivered via interdimensional courier. Please allow 3-5 business days for reality to adjust.</p>
+            <div class="success-animation">
+                <div class="power-burst"></div>
+            </div>
+            <button class="btn btn--primary close-modal">Awesome!</button>
+        </div>
+    </div>
+
+    <!-- Random Alert Popup -->
+    <div id="alertPopup" class="alert-popup hidden">
+        <div class="alert-content">
+            <span class="alert-icon">⚠️</span>
+            <span class="alert-text">Side effects may include awkward situations</span>
+            <button class="alert-close">×</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
